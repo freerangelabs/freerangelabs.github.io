@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I built Quarry Studio, a free SQL client for Mac</title>
+<meta name="description" content="Every free SQL client was either heavy or limited. So I built a light one that's free for work, with no account and no tab limit.">
+<meta name="theme-color" content="#f3f5f7">
+<link rel="icon" href="https://github.com/freerangelabs.png?size=64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/story.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="home" href="../"><img src="https://github.com/freerangelabs.png?size=80" alt="">Henry</a>
+  <nav aria-label="Stories">
+    <a href="../quarry-studio/" aria-current="page">Quarry Studio</a>
+    <a href="../banchan-social/">Banchan Social</a>
+    <a href="https://github.com/freerangelabs">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="read open">
+    <p class="kicker">The story behind Quarry Studio</p>
+    <h1>I just wanted to look at my data.</h1>
+    <p class="dek">Why I built a free SQL client for the Mac, and why it's going to stay free.</p>
+  </section>
+
+  <article class="story">
+    <div class="read">
+      <p class="first">Most of my working day starts the same way. Open a connection. Find the table. Write a query. Read the answer. Repeat, forty times, until the bug makes sense or the number on the dashboard does.</p>
+      <p>I'm a data and platform engineer, so the SQL client is the window I keep open longest. It sits next to my terminal and my editor all day. It's the most ordinary tool I use, and for years it was the one I had to think about most.</p>
+
+      <h2>The free options run out fast</h2>
+      <p>Try to find a good SQL client that you're allowed to use at work for free, and you'll find there isn't really a rich free tier anywhere. You get a choice between free and heavy, or light and limited.</p>
+      <p>You open a third tab to compare two queries, and a dialog tells you the trial stops at two. You install the free one and wait for a Java app to warm up. You find the one everybody loves, and it's free unless you're using it for the job you're paid to do.</p>
+
+      <div class="receipt" role="list" aria-label="What a SQL client for work costs">
+        <div role="listitem"><b>TablePlus</b><span class="amt">$99</span><small>A licence with one year of updates. The free trial stops at 2 tabs, 2 windows and 2 advanced filters.</small></div>
+        <div role="listitem"><b>DataGrip</b><span class="amt">Paid</span><small>A subscription for work. Free only for non-commercial use, with a JetBrains account.</small></div>
+        <div role="listitem"><b>DBeaver Community</b><span class="amt">$0</span><small>Free, but a 126 MB Java application that sits at 3.7% CPU doing nothing.</small></div>
+        <div role="listitem" class="ours"><b>Quarry Studio</b><span class="amt">$0</span><small>Free for work. A 10.6 MB download, no account, no limit on tabs or windows.</small></div>
+      </div>
+      <p class="source">Prices from each vendor's own pricing page, and sizes and CPU measured on a MacBook Air (M3), all checked on 3 December 2026.</p>
+
+      <h2>So I built the one I wanted</h2>
+      <p>The rule was simple: protect the core loop. <strong>Connect, find, run, read.</strong> Anything that gets in the way of those four steps doesn't ship.</p>
+      <p>It's written in Rust and uses the Mac's own WebKit instead of bundling a browser or a Java runtime, which is how the whole app fits in 10.6 MB and idles at 0.0% CPU. Autocomplete comes from the schema you're actually connected to. ⌘↵ runs the statement under your cursor. ⌘K jumps to any table, connection or action.</p>
+      <p>It connects to PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, ClickHouse, Redis, MongoDB and Cassandra, and to anything that speaks the same protocol, like Supabase, Neon or PlanetScale.</p>
+    </div>
+
+    <figure>
+      <img src="../quarry-studio-releases/img/hero-dark.webp" width="2560" height="1520" alt="Quarry Studio with a Postgres connection open: the schema tree on the left, a SQL query with an autocomplete list offering the status column, and sixteen result rows below.">
+      <figcaption>The real app, with sample data.</figcaption>
+    </figure>
+
+    <div class="read">
+      <h2>Careful where it counts</h2>
+      <p>Everybody who works with databases has a story about the wrong tab. It's late, staging and production look exactly alike, and an UPDATE goes somewhere it shouldn't.</p>
+      <p>Quarry Studio is built around not having that story. Production connections are marked, and on them the button reads <strong>Commit to production</strong>. When you edit a cell, it turns yellow and stays staged. Nothing touches your data until you've read the exact UPDATE, INSERT and DELETE it's about to run, and then they run together in one transaction.</p>
+    </div>
+
+    <figure>
+      <img src="../quarry-studio-releases/img/preview-dark.webp" width="2002" height="690" loading="lazy" alt="An orders table on a production connection with two staged changes. The SQL preview lists BEGIN, an INSERT, a DELETE and COMMIT, and the button reads Commit to production.">
+      <figcaption>Two staged changes on a production table, with the SQL shown before anything runs.</figcaption>
+    </figure>
+  </article>
+
+  <section class="promise">
+    <div class="read"><p>Free for work. No account. No tab limit. And it stays that way.</p></div>
+  </section>
+
+  <article class="story">
+    <div class="read">
+      <h2>Why give it away</h2>
+      <p>A SQL client is basic equipment, like a terminal or a text editor. The student learning joins, the analyst at a five-person company who can't expense a licence, and the support engineer who checks one table twice a week all deserve the good one too, not the trial version of it.</p>
+      <p>I build these tools for myself first, so their cost to me is time I'd have spent anyway. I'd rather it gets used than sold. There's no account to create, no licence key, and no paid tier waiting behind a feature you'll eventually need.</p>
+
+      <h2>What's next</h2>
+      <p>Version 0.1.1 is out now for Apple silicon Macs. It added ER diagrams, schema compare with migration SQL, safe renames, and Claude reading your databases with read-only access. Oracle support is coming. Snowflake and BigQuery are on the list but not tested yet. Windows and Linux will follow from the same codebase.</p>
+      <p>If it saves you from one wrong-tab story, it was worth building.</p>
+
+      <div class="end">
+        <h2>Try it on your own data</h2>
+        <p>Version 0.1.1, 10.6 MB, for Macs with Apple silicon.</p>
+        <div class="btns">
+          <a class="btn" href="../quarry-studio-releases/">Download Quarry Studio</a>
+          <a class="btn alt" href="../">See my other tools</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="wrap">
+  <span>Made in Toronto.</span>
+  <a href="https://github.com/freerangelabs">github.com/freerangelabs</a>
+</footer>
+
+</body>
+</html>
