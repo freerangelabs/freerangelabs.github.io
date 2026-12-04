@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Henry's tools: small, free software for the community</title>
-<meta name="description" content="Small, free tools built in Toronto: Quarry Studio, a free SQL client for Mac and Banchan Social, free groups and events in Toronto.">
+<meta name="description" content="Small, free tools built in Toronto: Quarry Studio, a free SQL client for Mac, PDField, a free PDF editor for Mac, and Banchan Social, free groups and events in Toronto.">
 <meta name="theme-color" content="#f3f5f7">
 <link rel="icon" href="https://github.com/freerangelabs.png?size=64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@
 
   /* The shelf: the one loud thing on the page */
   .shelf { background: var(--yolk); }
-  .shelf ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); }
+  .shelf ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
   .shelf li + li { border-left: 2px solid var(--ink); }
   .shelf a { display: block; height: 100%; padding: 28px 28px 32px; color: var(--ink); text-decoration: none; }
   .shelf a:hover { background: rgb(255 255 255 / .35); }
@@ -102,6 +102,7 @@
   <b>Henry</b>
   <nav aria-label="Tools">
     <a href="#quarry">Quarry Studio</a>
+    <a href="#pdfield">PDField</a>
     <a href="#banchan">Banchan Social</a>
     <a href="https://github.com/freerangelabs">GitHub</a>
   </nav>
@@ -119,6 +120,7 @@
   <nav class="shelf" aria-label="Tools on this page">
     <ul class="wrap">
       <li><a href="#quarry"><h2>Quarry Studio</h2><p>A free SQL client for the Mac.</p><span class="kind">Mac app</span></a></li>
+      <li><a href="#pdfield"><h2>PDField</h2><p>A free PDF editor for the Mac.</p><span class="kind">Mac app</span></a></li>
       <li><a href="#banchan"><h2>Banchan Social</h2><p>Free groups and events in Toronto.</p><span class="kind">Web app</span></a></li>
     </ul>
   </nav>
@@ -146,6 +148,33 @@
         <li><h3>SSH tunnels</h3><p>Reach databases behind a bastion. Passwords stay in the macOS Keychain.</p></li>
         <li><h3>ER diagrams and schema compare</h3><p>See how tables relate, and get the migration SQL between two schemas.</p></li>
         <li><h3>Jump anywhere with ⌘K</h3><p>Type a few letters of any table, connection or action and press Return.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap tool" id="pdfield">
+    <div class="facts">
+      <h2>PDField</h2>
+      <dl>
+        <div><dt>Runs on</dt><dd>macOS, Apple silicon</dd></div>
+        <div><dt>Price</dt><dd>Free and open source</dd></div>
+        <div><dt>Version</dt><dd>0.1.0</dd></div>
+        <div><dt>Download</dt><dd>5.5 MB</dd></div>
+      </dl>
+      <a class="btn" href="https://freerangelabs.github.io/pdfield-releases/">Download for Mac</a>
+      <a class="more" href="https://freerangelabs.github.io/pdfield-releases/#features">Read the full feature list</a>
+      <a class="more" href="https://github.com/freerangelabs/pdfield">Read the source</a>
+    </div>
+    <div class="body">
+      <p class="lede">The PDF editor for Mac you don't pay for.</p>
+      <p>Fill in a form, sign it, fix the page order and send it on, without an Acrobat subscription. Everything happens on your Mac: there's no account, no upload and no server.</p>
+      <ul class="features">
+        <li><h3>Fill and sign on the page</h3><p>Type straight into a form's fields, then place a signature you drew or typed once.</p></li>
+        <li><h3>Annotate</h3><p>Highlight, draw, add text and boxes, and undo any of it.</p></li>
+        <li><h3>Organize pages</h3><p>Drag pages into order, rotate, delete, merge other PDFs in, or pull pages out into a new file.</p></li>
+        <li><h3>Redact for good</h3><p>Redacted pages are rebuilt as images, so the hidden text is gone from the saved file.</p></li>
+        <li><h3>Passwords and permissions</h3><p>Lock a file with AES-256, or limit printing, copying and editing.</p></li>
+        <li><h3>Ask about a PDF</h3><p>Optional: sign in with ChatGPT to ask questions or get rewrites, highlighted until you approve them.</p></li>
       </ul>
     </div>
   </section>
