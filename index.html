@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henry's tools: small, free software for the community</title>
+<meta name="description" content="Small, free tools built in Toronto: Quarry Studio, a free SQL client for Mac, Banchan Social, free groups and events in Toronto, and starter templates for new services.">
+<meta name="theme-color" content="#f3f5f7">
+<link rel="icon" href="https://github.com/freerangelabs.png?size=64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f5f7;
+    --card: #ffffff;
+    --ink: #14202e;
+    --ink-2: #4b5a6b;
+    --line: #d5dce3;
+    --yolk: #ffc93c;
+    --sky: #2f5f8f;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    --wrap: 1120px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--paper); scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--sky); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 4px; }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+
+  /* Top */
+  .top { display: flex; align-items: center; gap: 12px; padding-block: 28px; }
+  .top img { width: 40px; height: 40px; border-radius: 50%; }
+  .top b { font: 700 18px var(--display); }
+  .top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+  .top nav a { color: var(--ink-2); text-decoration: none; }
+  .top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding-block: 56px 64px; display: grid; grid-template-columns: 1fr 260px; gap: 48px; align-items: end; }
+  .hero h1 { font-size: clamp(48px, 8.2vw, 112px); font-weight: 800; font-variation-settings: "wdth" 88; line-height: .95; letter-spacing: -.02em; }
+  .hero p { margin-top: 24px; font-size: 20px; color: var(--ink-2); max-width: 46ch; }
+  .hero figure { margin: 0; }
+  .hero figure img { width: 260px; height: 260px; border-radius: 50%; border: 6px solid var(--card); box-shadow: 0 0 0 2px var(--line); }
+
+  /* The shelf: the one loud thing on the page */
+  .shelf { background: var(--yolk); }
+  .shelf ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .shelf li + li { border-left: 2px solid var(--ink); }
+  .shelf a { display: block; height: 100%; padding: 28px 28px 32px; color: var(--ink); text-decoration: none; }
+  .shelf a:hover { background: rgb(255 255 255 / .35); }
+  .shelf h2 { font-size: 30px; font-weight: 750; font-variation-settings: "wdth" 85; line-height: 1.05; }
+  .shelf p { margin-top: 8px; font-size: 16px; }
+  .shelf .kind { display: block; margin-top: 14px; font-size: 14px; font-weight: 600; }
+
+  /* Tool sections */
+  .tool { padding-top: 104px; display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+  .facts { position: sticky; top: 24px; }
+  .facts h2 { font-size: 44px; font-weight: 800; font-variation-settings: "wdth" 80; line-height: 1; letter-spacing: -.02em; }
+  .facts dl { margin: 24px 0 0; border-top: 2px solid var(--ink); }
+  .facts dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .facts dt { color: var(--ink-2); }
+  .facts dd { margin: 0; font-weight: 600; text-align: right; }
+  .btn { display: inline-block; margin-top: 24px; padding: 13px 20px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .btn:hover { background: var(--sky); color: #fff; }
+  .more { display: block; margin-top: 12px; font-size: 15px; }
+
+  .body > p.lede { font-family: var(--display); font-size: 28px; font-weight: 500; font-variation-settings: "wdth" 92; line-height: 1.25; max-width: 30ch; }
+  .body > p { max-width: 62ch; margin-top: 18px; color: var(--ink-2); }
+  .features { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .features li { padding: 18px 0; border-top: 1px solid var(--line); }
+  .features h3 { font-size: 19px; font-weight: 700; }
+  .features p { margin-top: 4px; font-size: 15.5px; color: var(--ink-2); }
+  .shot { margin-top: 40px; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; background: var(--card); }
+
+  /* Templates */
+  table { width: 100%; margin-top: 28px; border-collapse: collapse; font-size: 15.5px; }
+  th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+
+  footer { margin-top: 120px; padding-block: 40px 56px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 15px; display: flex; gap: 24px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
+    .hero figure { order: -1; }
+    .hero figure img { width: 120px; height: 120px; border-width: 4px; }
+    .shelf ul { grid-template-columns: 1fr; }
+    .shelf li + li { border-left: 0; border-top: 2px solid var(--ink); }
+    .tool { grid-template-columns: 1fr; gap: 32px; padding-top: 72px; }
+    .facts { position: static; }
+    .features { grid-template-columns: 1fr; }
+    .top nav { display: none; }
+    td:first-child { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <img src="https://github.com/freerangelabs.png?size=80" alt="">
+  <b>Henry</b>
+  <nav aria-label="Tools">
+    <a href="#quarry">Quarry Studio</a>
+    <a href="#banchan">Banchan Social</a>
+    <a href="#templates">Templates</a>
+    <a href="https://github.com/freerangelabs">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Small, free tools for the community.</h1>
+      <p>I'm Henry, a data and platform engineer in Toronto. I build the software I wish already existed, and give it away. No accounts, no paid tiers.</p>
+    </div>
+    <figure><img src="https://github.com/freerangelabs.png?size=520" alt="Henry's avatar: a chicken in sunglasses typing on a laptop"></figure>
+  </section>
+
+  <nav class="shelf" aria-label="Tools on this page">
+    <ul class="wrap">
+      <li><a href="#quarry"><h2>Quarry Studio</h2><p>A free SQL client for the Mac.</p><span class="kind">Mac app</span></a></li>
+      <li><a href="#banchan"><h2>Banchan Social</h2><p>Free groups and events in Toronto.</p><span class="kind">Web app</span></a></li>
+      <li><a href="#templates"><h2>Starter templates</h2><p>Ready-made setups for new services.</p><span class="kind">Open source</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="wrap tool" id="quarry">
+    <div class="facts">
+      <h2>Quarry Studio</h2>
+      <dl>
+        <div><dt>Runs on</dt><dd>macOS, Apple silicon</dd></div>
+        <div><dt>Price</dt><dd>Free, including for work</dd></div>
+        <div><dt>Version</dt><dd>0.1.1</dd></div>
+        <div><dt>Download</dt><dd>10.6 MB</dd></div>
+      </dl>
+      <a class="btn" href="https://freerangelabs.github.io/quarry-studio-releases/">Download for Mac</a>
+      <a class="more" href="https://freerangelabs.github.io/quarry-studio-releases/#features">Read the full feature list</a>
+    </div>
+    <div class="body">
+      <p class="lede">The SQL client for Mac you don't pay for.</p>
+      <p>A small, fast app for the queries you run every day. Connect to PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, ClickHouse, Redis, MongoDB or Cassandra, find your table, run your query and get on with your day. There's no account, no subscription and no limit on tabs.</p>
+      <ul class="features">
+        <li><h3>Autocomplete from your schema</h3><p>Tables, columns and aliases from the database you're connected to.</p></li>
+        <li><h3>See the SQL before it runs</h3><p>Edits to the grid stay staged until you commit, and you can read the exact UPDATE, INSERT and DELETE first.</p></li>
+        <li><h3>Production is marked</h3><p>On a production connection the button reads Commit to production, and the SQL is always shown.</p></li>
+        <li><h3>SSH tunnels</h3><p>Reach databases behind a bastion. Passwords stay in the macOS Keychain.</p></li>
+        <li><h3>ER diagrams and schema compare</h3><p>See how tables relate, and get the migration SQL between two schemas.</p></li>
+        <li><h3>Jump anywhere with ⌘K</h3><p>Type a few letters of any table, connection or action and press Return.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap tool" id="banchan">
+    <div class="facts">
+      <h2>Banchan Social</h2>
+      <dl>
+        <div><dt>Runs on</dt><dd>Any browser</dd></div>
+        <div><dt>Price</dt><dd>Free for everyone</dd></div>
+        <div><dt>Where</dt><dd>Greater Toronto Area</dd></div>
+        <div><dt>Sign in</dt><dd>Google, to RSVP</dd></div>
+      </dl>
+      <a class="btn" href="https://banchan-social.vercel.app">Find something to do</a>
+    </div>
+    <div class="body">
+      <p class="lede">Find your people in Toronto.</p>
+      <p>A free alternative to Meetup. Groups get a home and a regular rhythm, and anyone can find something to do this week, RSVP and show up. There's no organizer fee, no attendee subscription and no platform cut.</p>
+      <p>Banchan are the small Korean side dishes everyone shares at the table. The idea is the same: lots of small things, shared.</p>
+      <ul class="features">
+        <li><h3>Browse by neighbourhood</h3><p>Koreatown, North York, Markham, Scarborough and more, filtered to today, this weekend or this week.</p></li>
+        <li><h3>Start a group for free</h3><p>Run a recurring mahjong table, run club or language exchange, and see who's coming.</p></li>
+        <li><h3>RSVP and waitlists</h3><p>Say you're going in one tap. When an event fills up, join the waitlist.</p></li>
+        <li><h3>Add it to your calendar</h3><p>Subscribe to a group's events in the calendar app you already use.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap tool" id="templates">
+    <div class="facts">
+      <h2>Starter templates</h2>
+      <dl>
+        <div><dt>Licence</dt><dd>Public on GitHub</dd></div>
+        <div><dt>Count</dt><dd>8 templates</dd></div>
+      </dl>
+      <a class="btn" href="https://github.com/freerangelabs?tab=repositories&q=template">Browse on GitHub</a>
+    </div>
+    <div class="body">
+      <p class="lede">The setups I reach for when starting a new service.</p>
+      <p>Copy one, change the names and you have deployment, packaging or monitoring in place on day one.</p>
+      <table>
+        <thead><tr><th scope="col">Template</th><th scope="col">What it sets up</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/freerangelabs/argo-apps-template">argo-apps-template</a></td><td>ArgoCD deployments, including common Helm charts</td></tr>
+          <tr><td><a href="https://github.com/freerangelabs/kubernetes-helm-template">kubernetes-helm-template</a></td><td>Helm templates for Kubernetes</td></tr>
+          <tr><td><a href="https://github.com/freerangelabs/terraform-cloud-template">terraform-cloud-template</a></td><td>Infrastructure with Terraform</td></tr>
+          <tr><td><a href="https://github.com/freerangelabs/aws-serverless-template">aws-serverless-template</a></td><td>A sample Lambda application using the Serverless Framework</td></tr>
+          <tr><td><a href="https://github.com/freerangelabs/aws-monitoring-template">aws-monitoring-template</a></td><td>A monitoring stack with Prometheus and Grafana</td></tr>
+          <tr><td><a href="https://github.com/freerangelabs/mlflow-deployment">mlflow-deployment</a></td><td>MLflow deployment assets</td></tr>
+          <tr><td><a href="https://github.com/freerangelabs/ai-model-template">ai-model-template</a></td><td>Deploying an AI model</td></tr>
+          <tr><td><a href="https://github.com/freerangelabs/pypi-template">pypi-template</a></td><td>The structure for a Python package on PyPI</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Made in Toronto.</span>
+  <a href="https://github.com/freerangelabs">github.com/freerangelabs</a>
+</footer>
+
+</body>
+</html>
