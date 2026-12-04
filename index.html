@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Henry's tools: small, free software for the community</title>
-<meta name="description" content="Small, free tools built in Toronto: Quarry Studio, a free SQL client for Mac, Banchan Social, free groups and events in Toronto, and starter templates for new services.">
+<meta name="description" content="Small, free tools built in Toronto: Quarry Studio, a free SQL client for Mac and Banchan Social, free groups and events in Toronto.">
 <meta name="theme-color" content="#f3f5f7">
 <link rel="icon" href="https://github.com/freerangelabs.png?size=64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@
 
   /* The shelf: the one loud thing on the page */
   .shelf { background: var(--yolk); }
-  .shelf ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .shelf ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); }
   .shelf li + li { border-left: 2px solid var(--ink); }
   .shelf a { display: block; height: 100%; padding: 28px 28px 32px; color: var(--ink); text-decoration: none; }
   .shelf a:hover { background: rgb(255 255 255 / .35); }
@@ -78,11 +78,6 @@
   .features p { margin-top: 4px; font-size: 15.5px; color: var(--ink-2); }
   .shot { margin-top: 40px; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; background: var(--card); }
 
-  /* Templates */
-  table { width: 100%; margin-top: 28px; border-collapse: collapse; font-size: 15.5px; }
-  th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-weight: 600; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
-  td:first-child { white-space: nowrap; font-weight: 600; }
 
   footer { margin-top: 120px; padding-block: 40px 56px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 15px; display: flex; gap: 24px; flex-wrap: wrap; }
 
@@ -96,7 +91,6 @@
 
     .features { grid-template-columns: 1fr; }
     .top nav { display: none; }
-    td:first-child { white-space: normal; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -109,7 +103,6 @@
   <nav aria-label="Tools">
     <a href="#quarry">Quarry Studio</a>
     <a href="#banchan">Banchan Social</a>
-    <a href="#templates">Templates</a>
     <a href="https://github.com/freerangelabs">GitHub</a>
   </nav>
 </header>
@@ -127,7 +120,6 @@
     <ul class="wrap">
       <li><a href="#quarry"><h2>Quarry Studio</h2><p>A free SQL client for the Mac.</p><span class="kind">Mac app</span></a></li>
       <li><a href="#banchan"><h2>Banchan Social</h2><p>Free groups and events in Toronto.</p><span class="kind">Web app</span></a></li>
-      <li><a href="#templates"><h2>Starter templates</h2><p>Ready-made setups for new services.</p><span class="kind">Open source</span></a></li>
     </ul>
   </nav>
 
@@ -181,33 +173,6 @@
     </div>
   </section>
 
-  <section class="wrap tool" id="templates">
-    <div class="facts">
-      <h2>Starter templates</h2>
-      <dl>
-        <div><dt>Licence</dt><dd>Public on GitHub</dd></div>
-        <div><dt>Count</dt><dd>8 templates</dd></div>
-      </dl>
-      <a class="btn" href="https://github.com/freerangelabs?tab=repositories&q=template">Browse on GitHub</a>
-    </div>
-    <div class="body">
-      <p class="lede">The setups I reach for when starting a new service.</p>
-      <p>Copy one, change the names and you have deployment, packaging or monitoring in place on day one.</p>
-      <table>
-        <thead><tr><th scope="col">Template</th><th scope="col">What it sets up</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://github.com/freerangelabs/argo-apps-template">argo-apps-template</a></td><td>ArgoCD deployments, including common Helm charts</td></tr>
-          <tr><td><a href="https://github.com/freerangelabs/kubernetes-helm-template">kubernetes-helm-template</a></td><td>Helm templates for Kubernetes</td></tr>
-          <tr><td><a href="https://github.com/freerangelabs/terraform-cloud-template">terraform-cloud-template</a></td><td>Infrastructure with Terraform</td></tr>
-          <tr><td><a href="https://github.com/freerangelabs/aws-serverless-template">aws-serverless-template</a></td><td>A sample Lambda application using the Serverless Framework</td></tr>
-          <tr><td><a href="https://github.com/freerangelabs/aws-monitoring-template">aws-monitoring-template</a></td><td>A monitoring stack with Prometheus and Grafana</td></tr>
-          <tr><td><a href="https://github.com/freerangelabs/mlflow-deployment">mlflow-deployment</a></td><td>MLflow deployment assets</td></tr>
-          <tr><td><a href="https://github.com/freerangelabs/ai-model-template">ai-model-template</a></td><td>Deploying an AI model</td></tr>
-          <tr><td><a href="https://github.com/freerangelabs/pypi-template">pypi-template</a></td><td>The structure for a Python package on PyPI</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
 </main>
 
 <footer class="wrap">
