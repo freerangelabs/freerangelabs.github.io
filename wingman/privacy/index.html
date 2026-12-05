@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wingman privacy policy</title>
+<meta name="description" content="Wingman has no server. What the Chrome extension sends to your AI provider, what it keeps on your computer, and what it never does.">
+<meta name="theme-color" content="#f3f5f7">
+<link rel="icon" href="https://github.com/freerangelabs.png?size=64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/story.css">
+<style>
+.tbl { overflow-x: auto; margin: 1.2em 0; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: .92em; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: .55em .7em; border-bottom: 1px solid rgba(0,0,0,.12); }
+.tbl th { font-weight: 600; }
+.story ul { padding-left: 1.2em; }
+.story li { margin: .35em 0; }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="home" href="../../"><img src="https://github.com/freerangelabs.png?size=80" alt="">Henry</a>
+  <nav aria-label="Wingman">
+    <a href="../privacy/" aria-current="page">Privacy</a>
+    <a href="../terms/">Terms</a>
+    <a href="https://github.com/freerangelabs">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="read open">
+    <p class="kicker">Wingman for Chrome</p>
+    <h1>Wingman privacy policy</h1>
+    <p class="dek">Effective: December 5, 2026</p>
+  </section>
+
+  <article class="story">
+    <div class="read">
+      <p>Wingman is a Chrome extension that suggests replies, autocompletes sentences and rewrites text in text boxes on web pages. This policy covers what it does with your information. Wingman is made by freerangelabs ("we").</p>
+      <h2>The short version</h2>
+      <p>Wingman has no server. We never receive, see or store your text, your keys or anything about how you use it. When you use a feature, Wingman sends the text that feature needs straight from your browser to the AI provider you connected, and nowhere else.</p>
+      <h2>What Wingman sends, and to whom</h2>
+      <p>Wingman sends text only when you use a feature, and only to the AI provider behind the model you chose: OpenAI (through Sign in with ChatGPT or an OpenAI API key), OpenRouter, or Anthropic.</p>
+      <div class="tbl"><table><thead><tr><th>Feature</th><th>What is sent</th><th>When</th></tr></thead><tbody><tr><td>Suggested replies</td><td>The conversation near the text box (the last 4,000 characters), your draft, and anything you type into the panel's "Say what to write" box</td><td>When you open the reply panel or ask for new replies</td></tr><tr><td>Autocomplete</td><td>The text before your cursor (the last 1,000 characters)</td><td>After a short pause in typing, and only if you turned autocomplete on</td></tr><tr><td>Rewrite</td><td>The text you selected</td><td>When you click a rewrite button</td></tr></tbody></table></div>
+      <p>The provider's own privacy policy and terms cover what happens to that text after it arrives:</p>
+      <ul><li>OpenAI: <a href="https://openai.com/policies/privacy-policy">https://openai.com/policies/privacy-policy</a></li><li>OpenRouter: <a href="https://openrouter.ai/privacy">https://openrouter.ai/privacy</a></li><li>Anthropic: <a href="https://www.anthropic.com/legal/privacy">https://www.anthropic.com/legal/privacy</a></li></ul>
+      <p>Wingman sends nothing while you browse, and nothing from pages where you don't use it. You can turn it off for any site from its toolbar icon.</p>
+      <h2>What Wingman keeps on your computer</h2>
+      <p>Wingman stores these in Chrome's extension storage on your computer (<code>chrome.storage.local</code>). They are not synced to your other devices and are never sent to us.</p>
+      <ul><li>The API keys you paste in, and the key OpenRouter creates when you sign in with OpenRouter.</li><li>Your Sign in with ChatGPT tokens, and the email address on that ChatGPT account, which Wingman shows on its settings page.</li><li>Your settings: the model you chose, whether autocomplete is on, and the sites you turned Wingman off for.</li><li>Usage counts shown in the toolbar popup: autocompletions you accepted, and replies and rewrites you used, today and in total. These are numbers only, not the text.</li></ul>
+      <p>Signing out of an account in Wingman's settings deletes its key or tokens. Removing the extension deletes everything above.</p>
+      <h2>What we don't do</h2>
+      <p>We don't collect analytics, use cookies, show ads, track you across sites, or sell or share data with anyone. We don't use your information for any purpose other than providing Wingman's features.</p>
+      <p>Wingman's use of information it handles follows the Chrome Web Store User Data Policy, including the Limited Use requirements: <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">https://developer.chrome.com/docs/webstore/program-policies/limited-use</a></p>
+      <h2>Permissions</h2>
+      <ul><li>Read and change text on websites (content script on all sites): to find the text box you're using, read the conversation and text Wingman needs for a feature, and insert the reply you choose. It reads nothing until you use a feature.</li><li>Storage: to keep the keys, settings and counts listed above on your computer.</li><li>Identity: to run the OpenRouter sign-in window.</li><li>Active tab: to show the current site's on/off switch in the toolbar popup.</li><li>Access to openrouter.ai, api.openai.com, api.anthropic.com and auth.openai.com: to sign in and to send requests to the provider you chose.</li><li>Access to <a href="http://127.0.0.1:1455">http://127.0.0.1:1455</a>: OpenAI's sign-in returns to this address. Wingman only reads the sign-in code from the tab's address and then closes the tab. It does not run or contact anything at that address.</li></ul>
+      <h2>Children</h2>
+      <p>Wingman is not directed at children under 13, and we don't knowingly handle their information.</p>
+      <h2>Changes</h2>
+      <p>If this policy changes, we'll update it here and change the effective date at the top.</p>
+      <h2>Contact</h2>
+      <p>Questions about this policy: <a href="mailto:freerangelabs1@gmail.com">freerangelabs1@gmail.com</a></p>
+    </div>
+  </article>
+</main>
+
+<footer class="wrap">
+  <span>Made in Toronto.</span>
+  <a href="https://github.com/freerangelabs">github.com/freerangelabs</a>
+</footer>
+
+</body>
+</html>
