@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I built Wingman, a free writing helper for Chrome</title>
+<meta name="description" content="I already pay for ChatGPT, and I kept getting stuck on what to say back. Why I built a free, open-source Chrome extension that suggests replies with the AI account you already have.">
+<meta name="theme-color" content="#f3f5f7">
+<link rel="icon" href="https://github.com/freerangelabs.png?size=64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/story.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="home" href="../"><img src="https://github.com/freerangelabs.png?size=80" alt="">Henry</a>
+  <nav aria-label="Stories">
+    <a href="../quarry-studio/">Quarry Studio</a>
+    <a href="../pdfield/">PDField</a>
+    <a href="../banchan-social/">Banchan Social</a>
+    <a href="../wingman/" aria-current="page">Wingman</a>
+    <a href="https://github.com/freerangelabs">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="read open">
+    <p class="kicker">The story behind Wingman</p>
+    <h1>Most of writing a reply is working out what to say.</h1>
+    <p class="dek">Why I built a free Chrome extension that suggests replies with the AI account you already have, and why I made it open source.</p>
+  </section>
+
+  <article class="story">
+    <div class="read">
+      <p class="first">There's always a message I don't answer straight away. A recruiter on LinkedIn, a thread in Slack, an email that needs a polite no. I know roughly what I want to say. I just sit there working out how to say it, and the message waits another hour.</p>
+      <p>So I tried a writing tool. QuillBot was the obvious one, and it's good at rephrasing. But its free paraphraser stops at 125 words a run, the rest is behind Premium, and it only helps once I've already written something. My problem was the empty box before that.</p>
+
+      <h2>Paying twice for the same model</h2>
+      <p>What bothered me more was the bill. I already pay for ChatGPT. Most writing tools run on the same kind of model and charge their own subscription on top, so I'd be paying twice: once to OpenAI, and once to whoever wrapped it.</p>
+      <p>For a while I pasted threads into ChatGPT, asked for a reply and pasted the answer back. It works, but it's a lot of tabs and copying for a two-line message.</p>
+
+      <div class="receipt" role="list" aria-label="What a reply costs">
+        <div role="listitem"><b>QuillBot, free</b><span class="amt">125 words</span><small>Rephrases text you've already written, one run at a time. More is behind Premium.</small></div>
+        <div role="listitem"><b>A writing subscription</b><span class="amt">Monthly</span><small>Another bill for models you may already pay for.</small></div>
+        <div role="listitem" class="ours"><b>Wingman</b><span class="amt">$0</span><small>Suggests the reply in the box you're typing in, using your own ChatGPT plan or a free model.</small></div>
+      </div>
+
+      <h2>So I built the one I wanted</h2>
+      <p>Wingman lives in the text box. Press Alt+W in a reply and it reads the conversation on the page and suggests three replies. Pick one with the arrow keys and it goes in where your cursor was. You still press send. If none of them fit, make it warmer or firmer, or type what you want, like "decline politely, offer next week", and get three versions of that.</p>
+      <p>It can also finish your sentence in grey text as you type, if you turn that on, and rewrite a selection to be friendlier, more formal or shorter.</p>
+    </div>
+
+    <figure>
+      <img src="img/panel.png" width="1280" height="800" alt="Wingman's reply panel open under a message box, with three suggested replies and Warmer, Neutral and Firmer buttons.">
+      <figcaption>Three suggested replies, under the box you're typing in.</figcaption>
+    </figure>
+
+    <div class="read">
+      <h2>Your AI account, not mine</h2>
+      <p>Wingman has no server and no account of its own. Sign in with ChatGPT and it uses your Plus or Pro plan. Sign in with OpenRouter and you can pick a free model, or paste an Anthropic or OpenAI key. The model list puts free models first and shows what the paid ones cost, so you can switch when a better one comes out.</p>
+      <p>Your text goes from your browser straight to the provider you chose, and only when you use a feature. Keys stay in your browser and aren't synced.</p>
+    </div>
+  </article>
+
+  <section class="promise">
+    <div class="read"><p>No Wingman server, no Wingman account, no second subscription.</p></div>
+  </section>
+
+  <article class="story">
+    <div class="read">
+      <h2>Why open source</h2>
+      <p>An extension that can see every text box is a lot to trust. "We don't read your messages" is easy to say and hard to check, so Wingman is open source under the MIT licence. Anyone can read exactly what it sends and where. Sign in with ChatGPT is only offered to open-source apps anyway.</p>
+
+      <h2>What's next</h2>
+      <p>Version 0.1.0 is waiting on Chrome Web Store review. It's Chrome only for now, and built with Gmail, LinkedIn and Slack in mind, so sites with unusual text editors may need work.</p>
+      <p>I built Wingman for the version of me staring at an unanswered message, knowing roughly what I want to say.</p>
+
+      <div class="end">
+        <h2>Keep the second subscription money</h2>
+        <p>Version 0.1.0, for Chrome. Free. In the Chrome Web Store once review is done.</p>
+        <div class="btns">
+          <a class="btn" href="../#wingman">See what it does</a>
+          <a class="btn alt" href="privacy/">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="wrap">
+  <span>Made in Canada 🇨🇦.</span>
+  <a href="https://github.com/freerangelabs">github.com/freerangelabs</a>
+</footer>
+
+</body>
+</html>
