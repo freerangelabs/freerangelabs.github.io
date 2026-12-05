@@ -32,7 +32,7 @@
   img { display: block; max-width: 100%; }
   h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
   p { margin: 0; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 28px; }
 
   /* Top */
   .top { display: flex; align-items: center; gap: 12px; padding-block: 28px; }
@@ -60,15 +60,26 @@
   .shelf .kind { display: block; margin-top: 14px; font-size: 14px; font-weight: 600; }
 
   /* Tool sections */
-  .tool { padding-top: 104px; display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
-  .facts h2 { font-size: 44px; font-weight: 800; font-variation-settings: "wdth" 80; line-height: 1; letter-spacing: -.02em; }
+  .tool { padding-top: 72px; display: grid; grid-template-columns: 330px 1fr; gap: 56px; align-items: start; }
+  .tool + .tool { margin-top: 72px; background: linear-gradient(var(--line), var(--line)) center top / calc(100% - 56px) 1px no-repeat; }
+  .facts h2 { font-size: 36px; font-weight: 800; font-variation-settings: "wdth" 80; line-height: 1; letter-spacing: -.02em; }
   .facts dl { margin: 24px 0 0; border-top: 2px solid var(--ink); }
   .facts dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   .facts dt { color: var(--ink-2); }
   .facts dd { margin: 0; font-weight: 600; text-align: right; }
-  .btn { display: inline-block; margin-top: 24px; padding: 13px 20px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .btn { display: inline-block; padding: 12px 16px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; }
   .btn:hover { background: var(--sky); color: #fff; }
-  .more { display: block; margin-top: 12px; font-size: 15px; }
+  .btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .btn.alt:hover { background: var(--ink); color: #fff; }
+  .more { display: block; width: fit-content; margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration-color: var(--yolk); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .more:hover { color: var(--ink); text-decoration-color: var(--ink); }
+  .name { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 48px; height: 48px; flex: none; border-radius: 11px; }
+  .shelf .logo { width: 36px; height: 36px; border-radius: 9px; }
+  .logo.on-ink { background: var(--ink); padding: 6px; }
+  .mark-banchan { display: grid; place-items: center; background: #1f5c5b; color: #fbf7f1; font: 800 32px/1 var(--display); font-variation-settings: "wdth" 75; padding-bottom: 4px; }
+  .shelf .mark-banchan { font-size: 25px; }
 
   .body > p.lede { font-family: var(--display); font-size: 28px; font-weight: 500; font-variation-settings: "wdth" 92; line-height: 1.25; max-width: 30ch; }
   .body > p { max-width: 62ch; margin-top: 18px; color: var(--ink-2); }
@@ -87,7 +98,8 @@
     .hero figure img { width: 120px; height: 120px; border-width: 4px; }
     .shelf ul { grid-template-columns: 1fr; }
     .shelf li + li { border-left: 0; border-top: 2px solid var(--ink); }
-    .tool { grid-template-columns: 1fr; gap: 32px; padding-top: 72px; }
+    .tool { grid-template-columns: 1fr; gap: 32px; padding-top: 56px; }
+    .tool + .tool { margin-top: 56px; }
 
     .features { grid-template-columns: 1fr; }
     .top nav { display: none; }
@@ -119,23 +131,25 @@
 
   <nav class="shelf" aria-label="Tools on this page">
     <ul class="wrap">
-      <li><a href="#quarry"><h2>Quarry Studio</h2><p>A free SQL client for the Mac.</p><span class="kind">Mac app</span></a></li>
-      <li><a href="#pdfield"><h2>PDField</h2><p>A free PDF editor for the Mac.</p><span class="kind">Mac app</span></a></li>
-      <li><a href="#banchan"><h2>Banchan Social</h2><p>Free groups and events in Toronto.</p><span class="kind">Web app</span></a></li>
+      <li><a href="#quarry"><h2 class="name"><img class="logo" src="quarry-studio-releases/logo.svg" alt="">Quarry Studio</h2><p>A free SQL client for the Mac.</p><span class="kind">Mac app</span></a></li>
+      <li><a href="#pdfield"><h2 class="name"><img class="logo on-ink" src="pdfield-releases/logo.svg" alt="">PDField</h2><p>A free PDF editor for the Mac.</p><span class="kind">Mac app</span></a></li>
+      <li><a href="#banchan"><h2 class="name"><span class="logo mark-banchan" aria-hidden="true">b</span>Banchan Social</h2><p>Free groups and events in Toronto.</p><span class="kind">Web app</span></a></li>
     </ul>
   </nav>
 
   <section class="wrap tool" id="quarry">
     <div class="facts">
-      <h2>Quarry Studio</h2>
+      <h2 class="name"><img class="logo" src="quarry-studio-releases/logo.svg" alt="">Quarry Studio</h2>
       <dl>
         <div><dt>Runs on</dt><dd>macOS, Apple silicon</dd></div>
         <div><dt>Price</dt><dd>Free, including for work</dd></div>
         <div><dt>Version</dt><dd>0.1.1</dd></div>
         <div><dt>Download</dt><dd>10.6 MB</dd></div>
       </dl>
-      <a class="btn" href="https://freerangelabs.github.io/quarry-studio-releases/">Download for Mac</a>
-      <a class="more" href="quarry-studio/">Why I built it</a>
+      <div class="actions">
+        <a class="btn" href="https://freerangelabs.github.io/quarry-studio-releases/">Download for Mac</a>
+        <a class="btn alt" href="quarry-studio/">Why I built it</a>
+      </div>
       <a class="more" href="https://freerangelabs.github.io/quarry-studio-releases/#features">Read the full feature list</a>
     </div>
     <div class="body">
@@ -154,14 +168,16 @@
 
   <section class="wrap tool" id="pdfield">
     <div class="facts">
-      <h2>PDField</h2>
+      <h2 class="name"><img class="logo on-ink" src="pdfield-releases/logo.svg" alt="">PDField</h2>
       <dl>
         <div><dt>Runs on</dt><dd>macOS, Apple silicon</dd></div>
         <div><dt>Price</dt><dd>Free and open source</dd></div>
         <div><dt>Version</dt><dd>0.1.0</dd></div>
         <div><dt>Download</dt><dd>5.5 MB</dd></div>
       </dl>
-      <a class="btn" href="https://freerangelabs.github.io/pdfield-releases/">Download for Mac</a>
+      <div class="actions">
+        <a class="btn" href="https://freerangelabs.github.io/pdfield-releases/">Download for Mac</a>
+      </div>
       <a class="more" href="https://freerangelabs.github.io/pdfield-releases/#features">Read the full feature list</a>
       <a class="more" href="https://github.com/freerangelabs/pdfield">Read the source</a>
     </div>
@@ -181,15 +197,17 @@
 
   <section class="wrap tool" id="banchan">
     <div class="facts">
-      <h2>Banchan Social</h2>
+      <h2 class="name"><span class="logo mark-banchan" aria-hidden="true">b</span>Banchan Social</h2>
       <dl>
         <div><dt>Runs on</dt><dd>Any browser</dd></div>
         <div><dt>Price</dt><dd>Free for everyone</dd></div>
         <div><dt>Where</dt><dd>Greater Toronto Area</dd></div>
         <div><dt>Sign in</dt><dd>Google, to RSVP</dd></div>
       </dl>
-      <a class="btn" href="https://banchan-social.vercel.app">Find something to do</a>
-      <a class="more" href="banchan-social/">Why I built it</a>
+      <div class="actions">
+        <a class="btn" href="https://banchan-social.vercel.app">Find something to do</a>
+        <a class="btn alt" href="banchan-social/">Why I built it</a>
+      </div>
     </div>
     <div class="body">
       <p class="lede">Find your people in Toronto.</p>
