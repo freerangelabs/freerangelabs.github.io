@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I built PDField, a free PDF editor for Mac</title>
+<meta name="description" content="Signing one form shouldn't mean paying for a subscription or uploading your documents to a stranger's server. Why I built a free, local, open-source PDF editor.">
+<meta name="theme-color" content="#f3f5f7">
+<link rel="icon" href="https://github.com/freerangelabs.png?size=64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/story.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="home" href="../"><img src="https://github.com/freerangelabs.png?size=80" alt="">Henry</a>
+  <nav aria-label="Stories">
+    <a href="../quarry-studio/">Quarry Studio</a>
+    <a href="../pdfield/" aria-current="page">PDField</a>
+    <a href="../banchan-social/">Banchan Social</a>
+    <a href="https://github.com/freerangelabs">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="read open">
+    <p class="kicker">The story behind PDField</p>
+    <h1>Signing one form shouldn't mean uploading your life.</h1>
+    <p class="dek">Why I built a free PDF editor that keeps your documents on your Mac, and why I made it open source.</p>
+  </section>
+
+  <article class="story">
+    <div class="read">
+      <p class="first">A lease landed in my inbox as a PDF. Name, move-in date, phone number, signature at the bottom, send it back. Five minutes of work.</p>
+      <p>It took me longer than that just to find something to do it with. I don't pay for Acrobat, and I wasn't about to start a subscription to type into four boxes. So, like everyone, I searched "fill and sign PDF free", and the first page of results was a row of websites asking me to upload my lease.</p>
+      <p>I sat there with my name, my new address and my signature in a file, about to hand it to a company I'd never heard of just to fill in a form. That's the moment PDField started.</p>
+
+      <h2>Two bad options</h2>
+      <p>Every option I found was one of two. Pay for an Acrobat seat, every month, for a job I do a few times a year. Or upload my documents to someone else's server and hope they mean it when they say files are deleted after an hour.</p>
+      <p>I'm an engineer, so I can at least read the fine print. Most people can't, and for a lot of them this isn't occasional. Office admins, bookkeepers, and real estate and legal assistants do it dozens of times a day, with IDs, bank statements, contracts and medical forms. Those are exactly the files you'd least want sitting in a stranger's upload folder.</p>
+
+      <div class="receipt" role="list" aria-label="Where your document goes">
+        <div role="listitem"><b>A free PDF website</b><span class="amt">Uploaded</span><small>Your file goes to a server you know nothing about, and you have to trust what happens to it there.</small></div>
+        <div role="listitem"><b>Acrobat</b><span class="amt">Subscription</span><small>A paid seat for everyday editing, and redaction is kept for the Pro tier.</small></div>
+        <div role="listitem" class="ours"><b>PDField</b><span class="amt">$0</span><small>Stays on your Mac. No account, no upload, no subscription, and redaction is included.</small></div>
+      </div>
+
+      <h2>So I built the one I wanted</h2>
+      <p>I'd just finished building Quarry Studio, a small, free Mac app that does one everyday job well. A PDF editor felt like the same problem: an ordinary tool that everyone needs, sold back to them by the month.</p>
+      <p>PDField opens a PDF the way you'd expect a real editor to: the page is right there, and you work on it. Type straight into a form's fields. Draw or type your signature once, then place it anywhere. Highlight, draw, add text and boxes. Drag pages into order, rotate them, merge in another file, or pull a few pages out into a new one.</p>
+      <p>The whole app is a 5.5 MB download. It has no server and works offline. When you save, it writes a new file from your edits, so your original is never changed.</p>
+    </div>
+
+    <figure>
+      <img src="../pdfield-releases/img/fill.jpg" width="1512" height="792" alt="PDField filling a lease: the tenant's name, move-in date and phone typed straight into the form on the page, with the same fields listed on the right.">
+      <figcaption>A sample lease, filled in on the page.</figcaption>
+    </figure>
+
+    <div class="read">
+      <h2>A black box isn't a redaction</h2>
+      <p>Here's a mistake that happens more often than anyone admits. Someone draws a black rectangle over an account number, sends the file, and the recipient selects the text underneath and copies it out. The box covered the number on screen, but the number was still in the file.</p>
+      <p>In PDField, redacted pages are rebuilt as images when you save, so the covered text is gone from the file for good. Passwords use AES-256, and you can add a second password that limits printing, copying and editing. These are the features people need for sensitive files, so they're in the free download too.</p>
+    </div>
+  </article>
+
+  <section class="promise">
+    <div class="read"><p>Your files stay on your Mac. No account, no upload, no subscription.</p></div>
+  </section>
+
+  <article class="story">
+    <div class="read">
+      <h2>Why open source</h2>
+      <p>Every one of those upload websites promised to keep my files safe. I had no way to check any of them. I didn't want to ask you to take my word for it either.</p>
+      <p>"Your files never leave your computer" is easy to say and hard to check. So PDField is open source under the MIT licence. Anyone can read the code and see exactly what it does with a document, which is nothing except what you ask it to do.</p>
+      <p>Being open also means it can outlast my interest in it. If someone needs a feature I haven't built, they can build it.</p>
+
+      <h2>An assistant, only if you want one</h2>
+      <p>There's an optional assistant that can answer questions about the open PDF or suggest new wording. It's off until you sign in with ChatGPT, and it uses your own Plus or Pro plan. A document's text is sent to OpenAI only when you ask it something. Suggested rewrites stay highlighted on the page until you approve or reject each one, and nothing you haven't approved is saved.</p>
+    </div>
+
+    <figure>
+      <img src="../pdfield-releases/img/assistant.jpg" width="1512" height="792" loading="lazy" alt="The assistant panel beside a lease: two suggested rewrites, each highlighted on the page and listed with Approve and Reject.">
+      <figcaption>Two suggested rewrites, each waiting for Approve or Reject.</figcaption>
+    </figure>
+
+    <div class="read">
+      <h2>What's next</h2>
+      <p>Version 0.1.0 is out now for Apple silicon Macs. It can't yet search inside a document, run OCR on scans or compress files, and text you add uses Helvetica, so characters outside Latin-1 don't show yet. Those are the next things on the list.</p>
+      <p>I built PDField for the version of me sitting in front of that lease, about to upload it. I want a small office to be able to do its everyday PDF work without an Acrobat seat, and nobody to send their passport to a website just to sign something.</p>
+
+      <div class="end">
+        <h2>Keep the subscription money</h2>
+        <p>Version 0.1.0, 5.5 MB, for Macs with Apple silicon. Free and open source.</p>
+        <div class="btns">
+          <a class="btn" href="../pdfield-releases/">Download PDField</a>
+          <a class="btn alt" href="https://github.com/freerangelabs/pdfield">Read the source</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="wrap">
+  <span>Made in Toronto.</span>
+  <a href="https://github.com/freerangelabs">github.com/freerangelabs</a>
+</footer>
+
+</body>
+</html>
